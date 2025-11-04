@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nguyễn Văn Đức — Trang cá nhân</title>
+  <style>
+    /* Reset nhẹ */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+
+    body{
+      background-color:#ffffff; /* nền trắng theo yêu cầu */
+      color:#111;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .card{
+      max-width:720px;
+      width:100%;
+      text-align:center;
+      border-radius:12px;
+      padding:40px 28px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.06);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.95));
+      backdrop-filter: blur(6px);
+    }
+
+    h1{
+      font-size:2.2rem;
+      letter-spacing:0.6px;
+      margin-bottom:8px;
+    }
+
+    .sub{
+      font-size:1rem;
+      color:#444;
+      margin-bottom:20px;
+    }
+
+    .info{
+      display:inline-block;
+      margin-top:18px;
+      padding:14px 20px;
+      border-radius:10px;
+      background: rgba(0,0,0,0.03);
+      font-weight:600;
+    }
+
+    footer{margin-top:22px;color:#777;font-size:0.86rem}
+
+    /* responsive */
+    @media (max-width:480px){
+      .card{padding:26px}
+      h1{font-size:1.6rem}
+    }
+
+    /* nút chỉnh sửa nhỏ (JS) */
+    .controls{margin-top:18px;display:flex;gap:8px;justify-content:center}
+    button{padding:8px 12px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background:#fff;cursor:pointer}
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <h1 id="name">Nguyễn Văn Đức</h1>
+    <div class="sub">Trang cá nhân đơn giản</div>
+
+    <div class="info">Ngày sinh: <span id="dob">05/05/2000</span></div>
+
+    <div class="controls" aria-hidden="true">
+      <button id="editBtn">Chỉnh sửa</button>
+      <button id="printBtn">In trang</button>
+    </div>
+
+    <footer>
+      <small>Thiết kế tối giản — nền trắng theo yêu cầu.</small>
+    </footer>
+  </main>
+
+  <script>
+    // Chức năng chỉnh sửa nhanh
+    const editBtn = document.getElementById('editBtn');
+    const nameEl = document.getElementById('name');
+    const dobEl = document.getElementById('dob');
+    const printBtn = document.getElementById('printBtn');
+
+    editBtn.addEventListener('click', () => {
+      const newName = prompt('Nhập tên mới:', nameEl.textContent);
+      if (newName !== null && newName.trim() !== '') nameEl.textContent = newName.trim();
+
+      const newDob = prompt('Nhập ngày sinh (dd/mm/yyyy):', dobEl.textContent);
+      if (newDob !== null && newDob.trim() !== '') dobEl.textContent = newDob.trim();
+    });
+
+    printBtn.addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
